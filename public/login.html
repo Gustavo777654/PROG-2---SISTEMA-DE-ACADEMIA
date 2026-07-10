@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GymPro - Área do Aluno</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+</head>
+<body class="bg-light d-flex align-items-center" style="height: 100vh;">
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-5">
+                <div class="card shadow">
+                    <div class="card-body p-5">
+                        <div class="text-center mb-4">
+                            <i class="bi bi-person-circle fs-1 text-primary"></i>
+                            <h3 class="mt-2">Área do Aluno</h3>
+                            <p class="text-muted">Inicie sessão para ver o seu treino</p>
+                        </div>
+                        
+                        <form id="loginForm">
+                            <div class="mb-3">
+                                <label class="form-label">CPF</label>
+                                <input type="text" class="form-control" id="cpfLogin" placeholder="Ex: 111.222.333-44" required>
+                                <div class="form-text">Digite o CPF cadastrado, não o nome.</div>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label">Palavra-passe</label>
+                                <input type="password" class="form-control" id="senhaLogin" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Entrar</button>
+                        </form>
+                        
+                        <div id="mensagemErro" class="alert alert-danger mt-3 d-none"></div>
+
+                        <div class="alert alert-secondary mt-3 mb-0 small">
+                            <strong>Aluno de exemplo:</strong> use o <u>CPF</u> (não o nome) para entrar.<br>
+                            CPF: <code>111.222.333-44</code> — Senha: <code>123456</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const cpf = document.getElementById('cpfLogin').value;
+            const senha = document.getElementById('senhaLogin').value;
+            const mensagemErro = document.getElementById('mensagemErro');
+
+            try {
+                const resposta = await fetch('/api/painel/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ cpf, senha })
+                });
+
+                const dados = await resposta.json();
+
+                if (resposta.ok) {
+                    // Guarda os dados do aluno no navegador (Sessão)
+                    localStorage.setItem('alunoLogado', JSON.stringify(dados.aluno));
+                    window.location.href = '/painel-aluno.html'; // Redireciona
+                } else {
+                    mensagemErro.textContent = dados.erro;
+                    mensagemErro.classList.remove('d-none');
+                }
+            } catch (erro) {
+                mensagemErro.textContent = "Erro ao contactar o servidor.";
+                mensagemErro.classList.remove('d-none');
+            }
+        });
+    </script>
+</body>
+</html>

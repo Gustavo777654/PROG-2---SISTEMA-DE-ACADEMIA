@@ -1,0 +1,19 @@
+{
+  "name": "sistema-de-academia",
+  "version": "1.0.0",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "test": "node --no-warnings --test testes/*.test.js",
+    "start": "node --no-warnings server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "Sistema web de gestão de academia (CRUD de alunos, planos, treinos e painel financeiro) - Node.js + Express + SQLite.",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
